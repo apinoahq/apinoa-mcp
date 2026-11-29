@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.37
+
+- Prices are stated in credits per unit, with a link to the plans.
+- A 402 says the account's credits are used up and points at https://apinoa.com/dashboard/billing.
+- `INSUFFICIENT_CREDITS` ends a code-mode run, as `INSUFFICIENT_BALANCE` does.
+- Code mode's types and the bundled catalog follow the API as of 2026-11-29.
+
 ## 0.2.36
 
 Code mode's types and the bundled catalog follow the API as of 2026-11-26:

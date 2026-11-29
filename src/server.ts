@@ -21,6 +21,11 @@ import { declarations, operations, overview, sandboxOperations, searchDocs, type
 import { Sandbox, denoRuns, findDeno, type SandboxOptions } from "./code/sandbox.js";
 import { failure, registerLegacyTools, result } from "./legacy.js";
 
+// The price sentence, written by apinoa's scripts/generate-pricing.ts from its credit table.
+// pricing:start
+const PRICING_NOTE = "1 unit = 1 credit (answers 1.5, image-translate 3). Plans: https://apinoa.com/pricing";
+// pricing:end
+
 // The published package's own version (dist/ and src/ both sit one level below package.json), so a release
 // cannot announce the previous one.
 export const VERSION: string = createRequire(import.meta.url)("../package.json").version;
@@ -296,7 +301,7 @@ function registerCodeTools(server: McpServer, api: ApiOptions, ops: Operation[],
         "- store.save(name, value) / store.load(name) / store.list() / store.saveFile(name, base64): data kept on this machine between runs.",
         "- usage: { calls, units, budget } of this run.",
         "The code is type-checked before it runs: an operation, parameter or field that does not exist fails there, before anything is billed.",
-        "Each call costs units (1 unit = $0.001, per search_docs); the run stops once budget_units are spent. Answers are cached for 10 minutes, so re-running after a fix costs nothing for calls already made. Only the API is reachable from the code.",
+        `Each call costs units (${PRICING_NOTE}. Units per call: search_docs); the run stops once budget_units are spent. Answers are cached for 10 minutes, so re-running after a fix costs nothing for calls already made. Only the API is reachable from the code.`,
         "",
         "Example:",
         EXAMPLE,

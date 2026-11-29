@@ -86,7 +86,7 @@ test("an API refusal comes back as a tool error naming the code, with a hint for
   const client = await connect({ catalog: CATALOG, fetch });
   const res = await client.callTool({ name: "get_product", arguments: { platform: "walmart", id: "1" } });
   assert.equal(res.isError, true);
-  assert.match(res.content[0].text, /INSUFFICIENT_BALANCE: top up \(requestId r9\).*balance/);
+  assert.match(res.content[0].text, /INSUFFICIENT_BALANCE: top up \(requestId r9\).*credits are used up.*dashboard\/billing/);
   assert.equal(fetch.calls.length, 1, "402 is not retried");
 });
 

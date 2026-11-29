@@ -8,6 +8,11 @@ import { z } from "zod";
 
 import { ApiError, callOperation, download, type ApiOptions, type CatalogEntry } from "./api.js";
 
+// The price sentence, written by apinoa's scripts/generate-pricing.ts from its credit table.
+// pricing:start
+const PRICING_NOTE = "1 unit = 1 credit (answers 1.5, image-translate 3). Plans: https://apinoa.com/pricing";
+// pricing:end
+
 /** Operations whose answer is a file, not data: reachable through the API, the SDKs and code mode, not as tool text. */
 const FILE_OPERATIONS = new Set(["tiktok/media"]);
 
@@ -157,7 +162,7 @@ export function result(raw: unknown, maxChars: number): CallToolResult {
 export function failure(e: unknown): CallToolResult {
   const text =
     e instanceof ApiError
-      ? `${e.message}${e.requestId ? ` (requestId ${e.requestId})` : ""}${e.status === 402 ? " — the apinoa balance is used up; top up at https://apinoa.com/dashboard/balance" : ""}${e.status === 401 ? " — set APINOA_API_KEY to a key from https://apinoa.com/dashboard" : ""}`
+      ? `${e.message}${e.requestId ? ` (requestId ${e.requestId})` : ""}${e.status === 402 ? " — the account's apinoa credits are used up; choose a plan or top up at https://apinoa.com/dashboard/billing" : ""}${e.status === 401 ? " — set APINOA_API_KEY to a key from https://apinoa.com/dashboard" : ""}`
       : `apinoa: ${e instanceof Error ? e.message : String(e)}`;
   return { isError: true, content: [{ type: "text", text }] };
 }
@@ -180,7 +185,7 @@ export function registerLegacyTools(server: McpServer, api: ApiOptions, catalog:
       ...lines,
       ...(spec.paging ? ["", spec.paging] : []),
       "",
-      "Costs are in units of $0.001 at list price; a call that fails is not billed.",
+      `Costs are in units: ${PRICING_NOTE}. A call that fails is not billed.`,
     ].join("\n");
     const shape: Record<string, z.ZodTypeAny> = {
       platform: z.enum(platforms as [string, ...string[]]).describe("Which platform to read."),

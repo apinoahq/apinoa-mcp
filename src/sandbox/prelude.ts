@@ -39,7 +39,7 @@ const RETRYABLE = new Set([
   "UPSTREAM_ERROR", "UPSTREAM_RATE_LIMITED", "UPSTREAM_READ_FAILED", "UPSTREAM_TIMEOUT", "UPSTREAM_UNAVAILABLE",
 ]);
 // Failures no other call will get past: they end the run instead of being skipped by many().
-const FATAL = new Set(["UNAUTHORIZED", "INSUFFICIENT_BALANCE", "ACCOUNT_SUSPENDED", "FORBIDDEN", "QUOTA_EXCEEDED", "BUDGET_EXCEEDED"]);
+const FATAL = new Set(["UNAUTHORIZED", "INSUFFICIENT_BALANCE", "INSUFFICIENT_CREDITS", "ACCOUNT_SUSPENDED", "FORBIDDEN", "QUOTA_EXCEEDED", "BUDGET_EXCEEDED"]);
 
 export class ApinoaError extends Error {
   constructor(readonly code: string, message: string, readonly status: number, readonly requestId?: string) {
