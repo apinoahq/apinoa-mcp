@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.38
+
+Code mode's types and the bundled catalog follow the API as of 2026-12-12:
+
+- New operations: `GET /v1/google/goto`.
+- New type `ResolvedLink`.
+- New type `ResolvedLinkResponse`.
+
 ## 0.2.37
 
 - Prices are stated in credits per unit, with a link to the plans.

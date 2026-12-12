@@ -2243,7 +2243,8 @@ const snapshot: unknown = [
    "suggestions",
    "places",
    "place",
-   "reviews"
+   "reviews",
+   "goto"
   ],
   "includes": [],
   "regions": [
@@ -2278,6 +2279,10 @@ const snapshot: unknown = [
    "reviews": {
     "base": 1,
     "max": 1
+   },
+   "goto": {
+    "base": 0,
+    "max": 0
    }
   },
   "params": {
@@ -2557,6 +2562,21 @@ const snapshot: unknown = [
     },
     "additionalProperties": false,
     "$schema": "http://json-schema.org/draft-07/schema#"
+   },
+   "goto": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "pattern": "^(?:https:\\/\\/www\\.google\\.com)?\\/(?:goto|url)\\?",
+      "description": "A result's `url` that is still a Google link (`https://www.google.com/goto?url=…`), as a search, an AI Overview or AI Mode returned it."
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
    }
   },
   "ops": {
@@ -2579,6 +2599,10 @@ const snapshot: unknown = [
    "reviews": {
     "method": "GET",
     "returns": "PlaceReviewsPage"
+   },
+   "goto": {
+    "method": "GET",
+    "returns": "ResolvedLink"
    }
   }
  },
@@ -8356,7 +8380,7 @@ const snapshot: unknown = [
      "username": {
       "type": "string",
       "minLength": 1,
-      "description": "Not served: the profile page lists a creator's posts without their ids. Ask `profile`, whose `ext.posts` lists them."
+      "description": "Not served: the profile page lists a creator's posts without their ids. Ask `profile`, whose `ext.posts` gives each one's title, date, likes and cover."
      }
     },
     "additionalProperties": false,
