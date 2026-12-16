@@ -1351,7 +1351,12 @@ const snapshot: unknown = [
    "IT",
    "AT",
    "JP",
-   "KR"
+   "KR",
+   "BR",
+   "ES",
+   "MX",
+   "IN",
+   "NL"
   ],
   "cost": {
    "search": {
@@ -1401,7 +1406,12 @@ const snapshot: unknown = [
        "IT",
        "AT",
        "JP",
-       "KR"
+       "KR",
+       "BR",
+       "ES",
+       "MX",
+       "IN",
+       "NL"
       ],
       "description": "The market, as an ISO 3166 country code."
      },
@@ -1473,7 +1483,12 @@ const snapshot: unknown = [
        "IT",
        "AT",
        "JP",
-       "KR"
+       "KR",
+       "BR",
+       "ES",
+       "MX",
+       "IN",
+       "NL"
       ],
       "description": "The market, as an ISO 3166 country code."
      },
@@ -2257,7 +2272,12 @@ const snapshot: unknown = [
    "IT",
    "AT",
    "JP",
-   "KR"
+   "KR",
+   "BR",
+   "ES",
+   "MX",
+   "IN",
+   "NL"
   ],
   "cost": {
    "search": {
@@ -2323,7 +2343,12 @@ const snapshot: unknown = [
        "IT",
        "AT",
        "JP",
-       "KR"
+       "KR",
+       "BR",
+       "ES",
+       "MX",
+       "IN",
+       "NL"
       ],
       "description": "The market, as an ISO 3166 country code."
      },
@@ -2418,7 +2443,12 @@ const snapshot: unknown = [
        "IT",
        "AT",
        "JP",
-       "KR"
+       "KR",
+       "BR",
+       "ES",
+       "MX",
+       "IN",
+       "NL"
       ],
       "description": "The market, as an ISO 3166 country code."
      },
@@ -2471,7 +2501,12 @@ const snapshot: unknown = [
        "IT",
        "AT",
        "JP",
-       "KR"
+       "KR",
+       "BR",
+       "ES",
+       "MX",
+       "IN",
+       "NL"
       ],
       "description": "The market, as an ISO 3166 country code."
      },
@@ -5709,6 +5744,20 @@ const snapshot: unknown = [
       "minimum": 100,
       "maximum": 1000000,
       "description": "Cut `markdown` (and `text`) to at most this many characters, at a paragraph break where one is near; `truncated` is then true."
+     },
+     "format": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "What to return, comma-separated, for callers used to a `format` parameter: `markdown` is always returned; any other value is the same as `include` with it."
      },
      "country": {
       "type": "string",

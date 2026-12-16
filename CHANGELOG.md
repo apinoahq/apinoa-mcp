@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.39
+
+Code mode's types and the bundled catalog follow the API as of 2026-12-16:
+
+- The reader's `page` takes `format`, for callers used to a `format` parameter: `markdown` is always returned, and any other value works like `include` with it.
+- Google `search`, `suggestions` and `places` and Bing `search` and `suggestions` take five more countries: `BR`, `ES`, `MX`, `IN` and `NL`.
+
 ## 0.2.38
 
 Code mode's types and the bundled catalog follow the API as of 2026-12-12:
