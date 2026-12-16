@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.40
+
+Code mode's types and the bundled catalog follow the API as of 2026-12-16:
+
+- Google Shopping `search` and `product` take five more regions: `BR`, `DE`, `FR`, `JP` and `ES`.
+
 ## 0.2.39
 
 Code mode's types and the bundled catalog follow the API as of 2026-12-16:

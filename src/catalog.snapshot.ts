@@ -3411,7 +3411,12 @@ const snapshot: unknown = [
    "US",
    "GB",
    "CA",
-   "AU"
+   "AU",
+   "BR",
+   "DE",
+   "FR",
+   "JP",
+   "ES"
   ],
   "cost": {
    "search": {
@@ -3503,9 +3508,14 @@ const snapshot: unknown = [
        "US",
        "GB",
        "CA",
-       "AU"
+       "AU",
+       "BR",
+       "DE",
+       "FR",
+       "JP",
+       "ES"
       ],
-      "description": "The market, ISO 3166-1 alpha-2: US (default), GB, CA, AU. Sets the shops, prices and currency."
+      "description": "The market, ISO 3166-1 alpha-2: US (default), GB, CA, AU, BR, DE, FR, JP, ES. Sets the shops, prices and currency."
      },
      "near": {
       "type": "string",
@@ -3549,9 +3559,14 @@ const snapshot: unknown = [
        "US",
        "GB",
        "CA",
-       "AU"
+       "AU",
+       "BR",
+       "DE",
+       "FR",
+       "JP",
+       "ES"
       ],
-      "description": "The market, ISO 3166-1 alpha-2: US (default), GB, CA, AU. Sets the shops, prices and currency."
+      "description": "The market, ISO 3166-1 alpha-2: US (default), GB, CA, AU, BR, DE, FR, JP, ES. Sets the shops, prices and currency."
      },
      "near": {
       "type": "string",
