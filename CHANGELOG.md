@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.41
+
+Code mode's types and the bundled catalog follow the API as of 2026-12-20:
+
+- OCR is listed once, as `POST /v1/ocr`; its former address, `POST /v1/image-translate/ocr`, is no longer in the types.
+
 ## 0.2.40
 
 Code mode's types and the bundled catalog follow the API as of 2026-12-16:

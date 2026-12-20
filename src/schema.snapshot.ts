@@ -147,7 +147,6 @@ export const RETURNS: Record<string, string> = {
  "youtube/comments": "CommentPage",
  "youtube/groups": "GroupPage",
  "image-translate/translate": "TranslatedRegions",
- "image-translate/ocr": "OcrResult",
  "image-translate/supported-fonts": "SupportedFonts",
  "feedback/{id}": "FeedbackStatus"
 };
